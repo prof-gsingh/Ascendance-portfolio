@@ -1,0 +1,176 @@
+'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { AMark } from './primitives/AMark';
+import { Button } from './primitives/Button';
+
+const NAV_LINKS_HOME = [
+  { id: 'mandate', label: 'The Mandate' },
+  { id: 'divisions', label: 'The Divisions' },
+  { id: 'practice', label: 'The Practice' },
+  { id: 'jurisdictions', label: 'Jurisdictions' },
+  { id: 'briefing', label: 'Briefing' },
+];
+const NAV_LINKS_REAL_ESTATE = [
+  { id: 'portfolio', label: 'The Portfolio' },
+  { id: 'services',  label: 'The Practice' },
+  { id: 'briefing',  label: 'Briefing' },
+];
+const NAV_LINKS_WEALTH = [
+  { id: 'practice', label: 'The Practice' },
+  { id: 'method',   label: 'The Method' },
+  { id: 'wc-consultation', label: 'Briefing' },
+];
+const NAV_LINKS_EDUCATION = [
+  { id: 'practice', label: 'The Practice' },
+  { id: 'programmes', label: 'The Programmes' },
+  { id: 'network', label: 'The Network' },
+  { id: 'briefing', label: 'Briefing' },
+];
+
+const ROUTE_META = {
+  home: {
+    wordmark: null,
+    links: NAV_LINKS_HOME,
+    cta: 'Private Briefing',
+    other: [['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education']],
+  },
+  'real-estate': {
+    wordmark: 'Real Estate',
+    links: NAV_LINKS_REAL_ESTATE,
+    cta: 'Private Briefing',
+    other: [['/', 'Ascendance Group'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education']],
+  },
+  wealth: {
+    wordmark: 'Wealth Clinic',
+    links: NAV_LINKS_WEALTH,
+    cta: 'Private Consultation',
+    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/education', 'Education']],
+  },
+  education: {
+    wordmark: 'Education',
+    links: NAV_LINKS_EDUCATION,
+    cta: 'Private Counselling',
+    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic']],
+  },
+} as const;
+
+type Route = keyof typeof ROUTE_META;
+
+function CrossNav({ route }: { route: Route }) {
+  if (route === 'home') return null;
+  const others = ROUTE_META[route].other;
+  return (
+    <div style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 99,
+      display: 'flex', justifyContent: 'flex-end', alignItems: 'center',
+      gap: '16px', padding: '6px 32px',
+      background: 'var(--obsidian-1000)',
+      borderBottom: '1px solid var(--hairline)',
+      fontFamily: 'var(--font-sans)', fontSize: '9.5px', fontWeight: 500,
+      letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--silk-500)',
+    }}>
+      {others.map(([href, label], i) => (
+        <span key={href} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+          {i > 0 && <span style={{ color: 'var(--silk-600)' }}>·</span>}
+          <Link href={href} style={{
+            color: 'var(--silk-400)', textDecoration: 'none',
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
+            transition: 'color 180ms var(--ease-out-cinema)',
+          }}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--brass-400)')}
+            onMouseLeave={e => (e.currentTarget.style.color = 'var(--silk-400)')}
+          >
+            <span>{label}</span>
+            <span style={{ fontSize: '11px', transform: 'translateY(-1px)' }}>→</span>
+          </Link>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function Nav({ route = 'home', onBriefing }: { route?: Route; onBriefing?: () => void }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+  const meta = ROUTE_META[route];
+  const topOffset = route === 'home' ? 0 : 28;
+  const links = meta.links || [];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!links.length) return;
+    const els = links.map(l => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    els.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, [route]);
+
+  const scrollTo = (id: string) => {
+    if (id === 'briefing' && onBriefing) { onBriefing(); return; }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <>
+      <CrossNav route={route} />
+      <nav style={{
+        position: 'fixed', top: topOffset, left: 0, right: 0, zIndex: 100, height: '72px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 48px', gap: '16px',
+        background: scrolled ? 'rgba(10,11,13,0.88)' : 'rgba(10,11,13,0.0)',
+        backdropFilter: scrolled ? 'blur(28px) saturate(1.2)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(28px) saturate(1.2)' : 'none',
+        borderBottom: scrolled ? '1px solid var(--hairline)' : '1px solid transparent',
+        transition: 'background 320ms var(--ease-out-cinema), border-color 320ms var(--ease-out-cinema)',
+      }}>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', border: 'none' }}>
+          <AMark size={28} />
+          <span style={{
+            fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 500,
+            letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--silk-100)',
+          }}>Ascendance</span>
+          {meta.wordmark && (
+            <span style={{
+              fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 400,
+              letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--silk-400)',
+              borderLeft: '1px solid var(--silk-600)', paddingLeft: '14px', marginLeft: '4px',
+            }}>{meta.wordmark}</span>
+          )}
+        </Link>
+
+        {links.length > 0 && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+            {links.map(item => (
+              <button key={item.id}
+                onClick={() => scrollTo(item.id)}
+                style={{
+                  background: 'none', border: 'none', padding: '6px 0',
+                  fontFamily: 'var(--font-sans)', fontSize: '10.5px', fontWeight: 500,
+                  letterSpacing: '0.22em', textTransform: 'uppercase', cursor: 'pointer',
+                  color: active === item.id ? 'var(--silk-100)' : 'var(--silk-300)',
+                  borderBottom: active === item.id ? '1px solid var(--brass-400)' : '1px solid transparent',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 180ms var(--ease-out-cinema), border-color 180ms var(--ease-out-cinema)',
+                }}
+              >{item.label}</button>
+            ))}
+          </div>
+        )}
+
+        <Button variant="primary" size="sm" onClick={onBriefing}>
+          {meta.cta || 'Private Briefing'}
+        </Button>
+      </nav>
+    </>
+  );
+}

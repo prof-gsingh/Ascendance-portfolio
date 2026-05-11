@@ -1,66 +1,36 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import { useState } from 'react';
+import { Nav } from '@/components/Nav';
+import { Footer } from '@/components/Footer';
+import { HomeHero } from '@/components/home/HomeHero';
+import { HomeMandate } from '@/components/home/HomeMandate';
+import { HomeDivisions } from '@/components/home/HomeDivisions';
+import { HomePractice } from '@/components/home/HomePractice';
+import { HomeJurisdictions } from '@/components/home/HomeJurisdictions';
+import { HomeStatStrip } from '@/components/home/HomeStatStrip';
+import { HomeFounder } from '@/components/home/HomeFounder';
+import { BriefingSection, BriefingModal } from '@/components/Briefing';
 
-export default function Home() {
+export default function HomePage() {
+  const [briefingOpen, setBriefingOpen] = useState(false);
+  const openBriefing = () => setBriefingOpen(true);
+  const goDivisions = () => document.getElementById('divisions')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Nav route="home" onBriefing={openBriefing} />
+      <main>
+        <HomeHero onBriefing={openBriefing} onDivisions={goDivisions} />
+        <HomeMandate />
+        <HomeDivisions />
+        <HomePractice />
+        <HomeJurisdictions />
+        <HomeStatStrip />
+        <HomeFounder />
+        <BriefingSection />
       </main>
-    </div>
+      <Footer owner="Ascendance Group" onBriefing={openBriefing} />
+      <BriefingModal open={briefingOpen} onClose={() => setBriefingOpen(false)} />
+    </>
   );
 }

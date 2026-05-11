@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  
+  <rect x="6" y="6" width="84" height="84" stroke="#D4B97E" stroke-width="1" fill="none"></rect>
+  <rect x="10" y="10" width="76" height="76" stroke="#D4B97E" stroke-width="0.5" fill="none" opacity="0.5"></rect>
+
+  
+  <path d="M 32 70 L 48 26 L 64 70" stroke="#F5F3EE" stroke-width="1.25" fill="none" stroke-linecap="square"></path>
+  <line x1="38" y1="56" x2="58" y2="56" stroke="#F5F3EE" stroke-width="1.25"></line>
+
+  
+  <line x1="48" y1="14" x2="48" y2="22" stroke="#D4B97E" stroke-width="0.75"></line>
+  <line x1="48" y1="74" x2="48" y2="82" stroke="#D4B97E" stroke-width="0.75"></line>
+
+  
+  <text x="48" y="89" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="3.4" letter-spacing="0.18em" text-anchor="middle" fill="#8C8880">EST · MMXXIV</text>
+</svg>
