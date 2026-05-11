@@ -26,7 +26,7 @@ export default function HomePage() {
         <HomePractice />
         <HomeJurisdictions />
         <HomeStatStrip />
-        <HomeFounder />
+        {/* <HomeFounder /> */}
         <BriefingSection />
       </main>
       <Footer owner="Ascendance Group" onBriefing={openBriefing} />
