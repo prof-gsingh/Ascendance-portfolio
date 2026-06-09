@@ -58,7 +58,7 @@ export function WCConsultation() {
         <div ref={r0} className="io-reveal" style={{ marginBottom: '72px' }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--brass-400)' }}>§ 06 · Private Consultation</span>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '96px', alignItems: 'start' }}>
+        <div className="asc-2col">
           <div ref={r1} className="io-reveal">
             <span style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--brass-400)', display: 'inline-flex', alignItems: 'center', gap: '14px' }}>
               <span style={{ width: '28px', height: '1px', background: 'var(--brass-500)', display: 'inline-block' }}/>Consultation · By Invitation
@@ -70,7 +70,7 @@ export function WCConsultation() {
               The clinic does not accept walk-ins. Each request is read by a partner. We will respond to qualifying briefs within three business days, on letterhead.
             </p>
             <div style={{ marginTop: '56px', padding: '24px 0', borderTop: '1px solid var(--hairline)' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.18em', textTransform: 'uppercase' }}>
+              <div className="asc-form-2col" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.18em', textTransform: 'uppercase' }}>
                 <div>
                   <div style={{ color: 'var(--silk-500)', marginBottom: '8px' }}>Direct line</div>
                   <div style={{ color: 'var(--silk-200)', letterSpacing: '0.12em' }}>+91 11 4040 0000</div>
@@ -85,7 +85,7 @@ export function WCConsultation() {
 
           <div ref={r2} className="io-reveal">
             <form onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', marginBottom: '32px' }}>
+              <div className="asc-form-2col" style={{ marginBottom: '32px' }}>
                 <div>
                   <label className="wc-label">Name</label>
                   <input className="wc-input" required value={form.name} onChange={set('name')} placeholder="Full name"/>
@@ -107,7 +107,7 @@ export function WCConsultation() {
                   <option>Institution</option>
                 </select>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', marginBottom: '32px' }}>
+              <div className="asc-form-2col" style={{ marginBottom: '32px' }}>
                 <div>
                   <label className="wc-label">Stage of Wealth</label>
                   <select className="wc-select" value={form.stage} onChange={set('stage')}>

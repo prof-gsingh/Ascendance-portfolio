@@ -28,7 +28,7 @@ export function WCHero({ onConsult }: { onConsult: () => void }) {
       }}/>
 
       {/* Content */}
-      <div style={{ position: 'relative', zIndex: 3, width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 96px 120px' }}>
+      <div style={{ position: 'relative', zIndex: 3, width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 clamp(24px, 5vw, 96px) clamp(64px, 8vw, 120px)' }}>
         <div style={{ animation: 'wc-fade-in 1.2s var(--ease-out-cinema) 0.2s both' }}>
           <span style={{
             fontFamily: 'var(--font-sans)', fontSize: '10px', fontWeight: 500, letterSpacing: '0.22em',
@@ -54,7 +54,7 @@ export function WCHero({ onConsult }: { onConsult: () => void }) {
         }}>
           A clinic for wealth - diagnostic, prescriptive,<br/>and quietly stewarded across nine disciplines.
         </p>
-        <div style={{ marginTop: '56px', display: 'flex', gap: '18px', flexWrap: 'wrap', animation: 'wc-fade-in 1.2s var(--ease-out-cinema) 1.3s both' }}>
+        <div className="asc-hero-btns" style={{ marginTop: '56px', display: 'flex', gap: '18px', flexWrap: 'wrap', animation: 'wc-fade-in 1.2s var(--ease-out-cinema) 1.3s both' }}>
           <button onClick={onConsult} style={{
             fontFamily: 'var(--font-sans)', fontSize: '11px', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase',
             borderRadius: '2px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '12px',
@@ -84,7 +84,7 @@ export function WCHero({ onConsult }: { onConsult: () => void }) {
 
       {/* Meta strip */}
       <div style={{
-        position: 'absolute', bottom: '28px', left: '96px', right: '96px', zIndex: 4,
+        position: 'absolute', bottom: '28px', left: 'clamp(20px, 5vw, 96px)', right: 'clamp(20px, 5vw, 96px)', zIndex: 4,
         display: 'flex', justifyContent: 'space-between',
         fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--silk-500)',
         pointerEvents: 'none',

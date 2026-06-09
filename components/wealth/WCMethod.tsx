@@ -31,7 +31,7 @@ export function WCMethod() {
           <div ref={r0} className="io-reveal" style={{ marginBottom: '72px' }}>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--brass-400)' }}>§ 01 · The Method</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '96px', alignItems: 'start' }}>
+          <div className="asc-2col">
             <div ref={r1} className="io-reveal">
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--silk-400)', display: 'inline-flex', alignItems: 'center', gap: '14px' }}>
                 <span style={{ width: '28px', height: '1px', background: 'var(--silk-500)', display: 'inline-block' }}/>The Sequence

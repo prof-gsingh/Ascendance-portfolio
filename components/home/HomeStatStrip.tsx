@@ -21,7 +21,7 @@ export function HomeStatStrip() {
           <span>The Standard · Vol. I · MMXXVI</span>
           <span style={{ color: 'var(--silk-600)' }}>Figures illustrative until verified</span>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)' }}>
+        <div className="wc-stat-strip" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)' }}>
           {STATS.map((s, i) => (
             <div key={s.label} style={{
               padding: '64px 32px', textAlign: 'left',

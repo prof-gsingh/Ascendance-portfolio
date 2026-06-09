@@ -93,7 +93,7 @@ export function HomeDivisions() {
             lineHeight: 0.95, letterSpacing: '-0.03em', color: 'var(--silk-100)', margin: '88px 0 80px', maxWidth: '14ch',
           }}>Four operating arms.<br /><span style={{ color: 'var(--silk-300)' }}>One signature.</span></h2>
         </Reveal>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
+        <div className="asc-divisions-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
           {DIVISIONS.map((d, i) => (
             <Reveal key={d.id} delay={i * 120}><DivisionCard d={d} /></Reveal>
           ))}

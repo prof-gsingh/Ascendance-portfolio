@@ -15,7 +15,7 @@ export function HomeMandate() {
     <section id="mandate" style={{ background: 'var(--obsidian-1000)', padding: '160px 48px 128px', borderTop: '1px solid var(--hairline)' }}>
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         <Reveal><SectionMarker>§ 01 · The Mandate</SectionMarker></Reveal>
-        <div style={{ marginTop: '96px', display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '128px', alignItems: 'start' }}>
+        <div className="asc-2col" style={{ marginTop: '96px' }}>
           <Reveal>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--brass-400)' }}>The Mandate</div>
             <h2 style={{

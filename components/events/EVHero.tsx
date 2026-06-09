@@ -17,14 +17,14 @@ export function EVHero({ onCommission, onOccasions }: { onCommission?: () => voi
       <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(100deg, rgba(10,11,13,0.97) 0%, rgba(10,11,13,0.75) 38%, rgba(10,11,13,0.28) 68%, rgba(10,11,13,0.58) 100%)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'radial-gradient(ellipse at 50% 100%, transparent 30%, rgba(10,11,13,0.72) 100%)', pointerEvents: 'none' }} />
 
-      <div style={{ position: 'absolute', top: '120px', left: '48px', zIndex: 3, fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
+      <div style={{ position: 'absolute', top: 'clamp(90px, 9vw, 120px)', left: 'clamp(20px, 4vw, 48px)', zIndex: 3, fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
         Division IV · MMXXVI · Ascendance Events
       </div>
-      <div style={{ position: 'absolute', top: '120px', right: '48px', zIndex: 3, textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
+      <div className="asc-hero-meta-top-right" style={{ position: 'absolute', top: 'clamp(90px, 9vw, 120px)', right: 'clamp(20px, 4vw, 48px)', zIndex: 3, textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
         Weddings · Fairs · Galas · Occasions
       </div>
 
-      <div style={{ position: 'relative', zIndex: 3, maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 48px 96px' }}>
+      <div style={{ position: 'relative', zIndex: 3, maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 clamp(24px, 5vw, 96px) clamp(64px, 8vw, 120px)' }}>
         <div style={{ animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 0.2s both' }}>
           <Eyebrow>Vol. I · MMXXVI · Events</Eyebrow>
         </div>
@@ -45,14 +45,14 @@ export function EVHero({ onCommission, onOccasions }: { onCommission?: () => voi
           every occasion conceived with intent, designed with restraint, and executed
           with an accountability that outlasts the day itself.
         </p>
-        <div style={{ marginTop: '56px', display: 'flex', gap: '20px', flexWrap: 'wrap', animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 1.2s both' }}>
+        <div className="asc-hero-btns" style={{ marginTop: '56px', display: 'flex', gap: '20px', flexWrap: 'wrap', animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 1.2s both' }}>
           <Button variant="primary" size="lg" onClick={onCommission}>Commission an Event</Button>
           <Button variant="secondary" size="lg" arrow={false} onClick={onOccasions}>View Occasions</Button>
         </div>
       </div>
 
       <div style={{
-        position: 'absolute', bottom: '24px', left: '48px', right: '48px', zIndex: 3,
+        position: 'absolute', bottom: '24px', left: 'clamp(20px, 4vw, 48px)', right: 'clamp(20px, 4vw, 48px)', zIndex: 3,
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase',
       }}>

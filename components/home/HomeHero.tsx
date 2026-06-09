@@ -21,7 +21,7 @@ export function HomeHero({ onBriefing, onDivisions }: { onBriefing?: () => void;
       <div style={{ position: 'absolute', top: '120px', right: '48px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
       </div>
 
-      <div style={{ position: 'relative', maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 48px 96px' }}>
+      <div style={{ position: 'relative', maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 clamp(24px, 5vw, 96px) clamp(64px, 8vw, 120px)' }}>
         <div style={{ animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 0.2s both' }}>
           <Eyebrow>Vol. I · MMXXVI</Eyebrow>
         </div>
@@ -41,14 +41,14 @@ export function HomeHero({ onBriefing, onDivisions }: { onBriefing?: () => void;
           A vertically-integrated platform for capital - real estate, wealth, education, advisory, clearance.
           Operated quietly across five jurisdictions, under one signature.
         </p>
-        <div style={{ marginTop: '56px', display: 'flex', gap: '20px', flexWrap: 'wrap', animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 1.2s both' }}>
+        <div className="asc-hero-btns" style={{ marginTop: '56px', display: 'flex', gap: '20px', flexWrap: 'wrap', animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 1.2s both' }}>
           <Button variant="primary" size="lg" onClick={onBriefing}>Request a Private Briefing</Button>
           <Button variant="secondary" size="lg" arrow={false} onClick={onDivisions}>View the Divisions</Button>
         </div>
       </div>
 
       <div style={{
-        position: 'absolute', bottom: '24px', left: '48px', right: '48px',
+        position: 'absolute', bottom: '24px', left: 'clamp(20px, 4vw, 48px)', right: 'clamp(20px, 4vw, 48px)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase',
       }}>

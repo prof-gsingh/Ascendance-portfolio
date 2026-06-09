@@ -97,12 +97,12 @@ export function BriefingFormCard({ defaultDivision = '', compact = false }: { de
     <form style={card} onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
       <Field label="Full Name" name="name" value={vals.name} onChange={set('name')} placeholder="A. Vasudev" focus={focus} setFocus={setFocus} />
       <Field label="Business Email" name="email" type="email" value={vals.email} onChange={set('email')} placeholder="ascendant@office.in" focus={focus} setFocus={setFocus} />
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+      <div className="asc-form-2col">
         <Field label="Jurisdiction of Interest" name="jurisdiction" options={JURISDICTIONS} value={vals.jurisdiction} onChange={set('jurisdiction')} focus={focus} setFocus={setFocus} />
         <Field label="Division of Interest" name="division" options={DIVISIONS} value={vals.division} onChange={set('division')} focus={focus} setFocus={setFocus} />
       </div>
       {showWealthFields && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', animation: 'asc-fade-in 320ms var(--ease-out-cinema)' }}>
+        <div className="asc-form-2col" style={{ animation: 'asc-fade-in 320ms var(--ease-out-cinema)' }}>
           <Field label="Investment Bracket" name="bracket" options={BRACKETS} value={vals.bracket} onChange={set('bracket')} focus={focus} setFocus={setFocus} />
           <Field label="Stage of Interest" name="stage" options={STAGES} value={vals.stage} onChange={set('stage')} focus={focus} setFocus={setFocus} />
         </div>
@@ -123,7 +123,7 @@ export function BriefingSection({ defaultDivision = '', headline = 'Request a / 
   const b = parts[1] || '';
   return (
     <section id="briefing" style={{ background: 'var(--obsidian-1000)', padding: '128px 48px', borderTop: '1px solid var(--hairline)' }}>
-      <div style={{ maxWidth: '1440px', margin: '0 auto', display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '96px' }}>
+      <div className="asc-briefing-grid" style={{ maxWidth: '1440px', margin: '0 auto' }}>
         <div>
           <Eyebrow>Briefing · By Invitation</Eyebrow>
           <h2 style={{
@@ -166,9 +166,8 @@ export function BriefingModal({ open, onClose, defaultDivision = '' }: { open: b
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px',
       animation: 'asc-fade-in 320ms var(--ease-out-cinema)',
     }} onClick={onClose}>
-      <div style={{
+      <div className="asc-briefing-grid" style={{
         position: 'relative', width: '100%', maxWidth: '880px', maxHeight: '90vh', overflowY: 'auto',
-        display: 'grid', gridTemplateColumns: '5fr 7fr',
         background: 'var(--obsidian-900)', boxShadow: 'var(--shadow-inset-hairline), var(--shadow-4)',
         border: '1px solid var(--hairline)',
       }} onClick={e => e.stopPropagation()}>

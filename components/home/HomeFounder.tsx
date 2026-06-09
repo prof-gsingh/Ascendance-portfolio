@@ -5,7 +5,7 @@ import { Eyebrow } from '../primitives/Eyebrow';
 export function HomeFounder() {
   return (
     <section style={{ background: 'var(--obsidian-1000)', padding: '160px 48px', borderTop: '1px solid var(--hairline)' }}>
-      <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '96px', alignItems: 'start' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto' }} className="asc-2col">
         <Reveal>
           <div style={{
             position: 'relative', width: '100%', aspectRatio: '4 / 5',

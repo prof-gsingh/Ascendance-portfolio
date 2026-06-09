@@ -18,7 +18,7 @@ export function EDHero({ onBriefing, onProgrammes }: { onBriefing?: () => void; 
       <div style={{ position: 'absolute', top: '120px', left: '48px', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}></div>
       <div style={{ position: 'absolute', top: '120px', right: '48px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>500+ PARTNERS · 8 COUNTRIES · IV PROGRAMMES</div>
 
-      <div style={{ position: 'relative', maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 48px 96px' }}>
+      <div style={{ position: 'relative', maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 clamp(24px, 5vw, 96px) clamp(64px, 8vw, 120px)' }}>
         <div style={{ animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 0.2s both' }}>
           <Eyebrow>Vol. I · MMXXVI · Education</Eyebrow>
         </div>
@@ -34,12 +34,12 @@ export function EDHero({ onBriefing, onProgrammes }: { onBriefing?: () => void; 
           A global education practice - five hundred university partners across eight countries, a foundation that begins in India and
           finishes anywhere, and four specialised programmes for students who already know what they are building toward.
         </p>
-        <div style={{ marginTop: '56px', display: 'flex', gap: '20px', flexWrap: 'wrap', animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 1.2s both' }}>
+        <div className="asc-hero-btns" style={{ marginTop: '56px', display: 'flex', gap: '20px', flexWrap: 'wrap', animation: 'asc-fade-in 1.2s var(--ease-out-cinema) 1.2s both' }}>
           <Button variant="primary" size="lg" onClick={onBriefing}>Request a Private Counselling</Button>
           <Button variant="secondary" size="lg" arrow={false} onClick={onProgrammes}>View the Programmes</Button>
         </div>
       </div>
-      <div style={{ position: 'absolute', bottom: '24px', left: '48px', right: '48px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
+      <div style={{ position: 'absolute', bottom: '24px', left: 'clamp(20px, 4vw, 48px)', right: 'clamp(20px, 4vw, 48px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--silk-500)', textTransform: 'uppercase' }}>
         <span>FRAME · 0001 / 2160 - 24 FPS</span><span>↓ SCROLL</span><span>EST · MMXX</span>
       </div>
     </section>

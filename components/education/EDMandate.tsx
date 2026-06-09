@@ -13,7 +13,7 @@ export function EDMandate() {
   return (
     <section style={{ background: 'var(--obsidian-1000)', padding: '160px 48px', borderTop: '1px solid var(--hairline)' }}>
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '96px', alignItems: 'start' }}>
+        <div className="asc-2col">
           <Reveal>
             <Eyebrow>The Mandate</Eyebrow>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(56px, 6.5vw, 104px)', lineHeight: 0.95, letterSpacing: '-0.03em', color: 'var(--silk-100)', margin: '24px 0 48px', maxWidth: '12ch' }}>

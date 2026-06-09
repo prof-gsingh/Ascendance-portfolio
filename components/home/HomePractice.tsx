@@ -37,7 +37,7 @@ export function HomePractice() {
     <section id="practice" style={{ background: 'var(--obsidian-1000)', padding: '160px 48px', borderTop: '1px solid var(--hairline)' }}>
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         <Reveal><SectionMarker>§ 03 · The Practice</SectionMarker></Reveal>
-        <div style={{ marginTop: '96px', display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '128px', alignItems: 'start' }}>
+        <div className="asc-2col" style={{ marginTop: '96px' }}>
           <Reveal>
             <Eyebrow>The Practice</Eyebrow>
             <h2 style={{

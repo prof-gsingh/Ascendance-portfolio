@@ -19,7 +19,7 @@ export function EDPractice() {
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         <Reveal><SectionMarker>§ 01 · The Practice</SectionMarker></Reveal>
         <Reveal delay={120}>
-          <div style={{ marginTop: '64px', display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '96px', alignItems: 'start' }}>
+          <div className="asc-2col" style={{ marginTop: '64px' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(48px, 6vw, 88px)', lineHeight: 0.95, letterSpacing: '-0.03em', color: 'var(--silk-100)', margin: 0, maxWidth: '12ch' }}>
               What we do<br />when a student<br />walks in.
             </h2>

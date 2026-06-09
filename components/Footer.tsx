@@ -27,9 +27,9 @@ export function Footer({ owner = 'Ascendance Group', onBriefing }: { owner?: str
   const leave = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.color = 'var(--silk-300)'; };
 
   return (
-    <footer style={{ background: 'var(--obsidian-1000)', borderTop: '1px solid var(--hairline)', padding: '96px 48px 28px' }}>
+    <footer style={{ background: 'var(--obsidian-1000)', borderTop: '1px solid var(--hairline)', padding: 'clamp(64px, 8vw, 96px) clamp(20px, 4vw, 48px) 28px' }}>
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1.4fr 1fr', gap: '64px', alignItems: 'start' }}>
+        <div className="asc-footer-grid">
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
