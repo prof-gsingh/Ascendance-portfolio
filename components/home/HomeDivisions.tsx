@@ -26,6 +26,13 @@ const DIVISIONS = [
     cta: 'Enter Education',
     img: '/images/home-division-edu.jpg',
   },
+  {
+    id: 'events', href: '/events', badge: 'Division IV · MMXXVI', title: 'Events.',
+    tagline: 'Conceived. Designed. Produced. Remembered.',
+    body: 'An event management practice for occasions that warrant the weight of care — weddings, anniversaries, birthdays, theme fairs, corporate galas, and special occasions. Six categories. One accountable coordinator. Three hundred and forty occasions composed.',
+    cta: 'Enter Events',
+    img: '/images/home-division-events.jpg',
+  },
 ];
 
 function DivisionCard({ d }: { d: typeof DIVISIONS[0] }) {
@@ -84,9 +91,9 @@ export function HomeDivisions() {
           <h2 style={{
             fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(56px, 7vw, 88px)',
             lineHeight: 0.95, letterSpacing: '-0.03em', color: 'var(--silk-100)', margin: '88px 0 80px', maxWidth: '14ch',
-          }}>Three operating arms.<br /><span style={{ color: 'var(--silk-300)' }}>One signature.</span></h2>
+          }}>Four operating arms.<br /><span style={{ color: 'var(--silk-300)' }}>One signature.</span></h2>
         </Reveal>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '32px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
           {DIVISIONS.map((d, i) => (
             <Reveal key={d.id} delay={i * 120}><DivisionCard d={d} /></Reveal>
           ))}

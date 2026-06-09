@@ -27,31 +27,43 @@ const NAV_LINKS_EDUCATION = [
   { id: 'network', label: 'The Network' },
   { id: 'briefing', label: 'Briefing' },
 ];
+const NAV_LINKS_EVENTS = [
+  { id: 'occasions', label: 'Occasions' },
+  { id: 'method',   label: 'The Method' },
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'ev-commission', label: 'Commission' },
+];
 
 const ROUTE_META = {
   home: {
     wordmark: null,
     links: NAV_LINKS_HOME,
     cta: 'Private Briefing',
-    other: [['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education']],
+    other: [['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education'], ['/events', 'Events']],
   },
   'real-estate': {
     wordmark: 'Real Estate',
     links: NAV_LINKS_REAL_ESTATE,
     cta: 'Private Briefing',
-    other: [['/', 'Ascendance Group'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education']],
+    other: [['/', 'Ascendance Group'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education'], ['/events', 'Events']],
   },
   wealth: {
     wordmark: 'Wealth Clinic',
     links: NAV_LINKS_WEALTH,
     cta: 'Private Consultation',
-    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/education', 'Education']],
+    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/education', 'Education'], ['/events', 'Events']],
   },
   education: {
     wordmark: 'Education',
     links: NAV_LINKS_EDUCATION,
     cta: 'Private Counselling',
-    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic']],
+    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic'], ['/events', 'Events']],
+  },
+  events: {
+    wordmark: 'Events',
+    links: NAV_LINKS_EVENTS,
+    cta: 'Commission an Event',
+    other: [['/', 'Ascendance Group'], ['/real-estate', 'Real Estate'], ['/wealth', 'Wealth Clinic'], ['/education', 'Education']],
   },
 } as const;
 
