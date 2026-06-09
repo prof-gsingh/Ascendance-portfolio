@@ -69,35 +69,79 @@ const ROUTE_META = {
 
 type Route = keyof typeof ROUTE_META;
 
+const DIVISION_COLORS: Record<string, string> = {
+  'real-estate': '#C4A96A',
+  wealth: '#B8A458',
+  education: '#C4A96A',
+  events: '#D4B97E',
+};
+
 function CrossNav({ route }: { route: Route }) {
   if (route === 'home') return null;
   const others = ROUTE_META[route].other;
+  const wordmark = ROUTE_META[route].wordmark;
+  const accentColor = DIVISION_COLORS[route] || 'var(--brass-400)';
+
   return (
     <div className="asc-cross-nav" style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 99,
-      display: 'flex', justifyContent: 'flex-end', alignItems: 'center',
-      gap: '16px', padding: '6px 32px',
+      display: 'flex', justifyContent: 'space-between', alignItems: 'stretch',
       background: 'var(--obsidian-1000)',
       borderBottom: '1px solid var(--hairline)',
       fontFamily: 'var(--font-sans)', fontSize: '9.5px', fontWeight: 500,
-      letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--silk-500)',
+      letterSpacing: '0.18em', textTransform: 'uppercase',
     }}>
-      {others.map(([href, label], i) => (
-        <span key={href} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-          {i > 0 && <span style={{ color: 'var(--silk-600)' }}>·</span>}
-          <Link href={href} style={{
-            color: 'var(--silk-400)', textDecoration: 'none',
-            display: 'inline-flex', alignItems: 'center', gap: '6px',
-            transition: 'color 180ms var(--ease-out-cinema)',
-          }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--brass-400)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'var(--silk-400)')}
-          >
-            <span>{label}</span>
-            <span style={{ fontSize: '11px', transform: 'translateY(-1px)' }}>→</span>
-          </Link>
+      {/* Left — current division badge */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: '0',
+        borderRight: '1px solid var(--hairline)',
+        flexShrink: 0,
+      }}>
+        <div style={{
+          width: '3px', alignSelf: 'stretch',
+          background: accentColor,
+          flexShrink: 0,
+        }} />
+        <span style={{
+          padding: '6px 18px 6px 14px',
+          fontFamily: 'var(--font-sans)', fontSize: '9.5px', fontWeight: 600,
+          letterSpacing: '0.22em', textTransform: 'uppercase',
+          color: accentColor,
+        }}>
+          {wordmark}
         </span>
-      ))}
+      </div>
+
+      {/* Right — other divisions */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: '0',
+        padding: '0 clamp(16px, 3vw, 32px)',
+        flex: 1, justifyContent: 'flex-end',
+      }}>
+        {others.map(([href, label], i) => (
+          <span key={href} style={{ display: 'inline-flex', alignItems: 'center', gap: '0' }}>
+            {i > 0 && (
+              <span style={{
+                width: '1px', height: '12px', background: 'var(--hairline-strong)',
+                display: 'inline-block', margin: '0 14px',
+              }} />
+            )}
+            <Link href={href} style={{
+              color: 'var(--silk-500)', textDecoration: 'none',
+              display: 'inline-flex', alignItems: 'center', gap: '5px',
+              padding: '6px 0',
+              transition: 'color 180ms var(--ease-out-cinema)',
+              position: 'relative',
+            }}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--brass-300)')}
+              onMouseLeave={e => (e.currentTarget.style.color = 'var(--silk-500)')}
+            >
+              <span>{label}</span>
+              <span style={{ fontSize: '10px', opacity: 0.7 }}>→</span>
+            </Link>
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
